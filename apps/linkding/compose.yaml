@@ -1,0 +1,12 @@
+services:
+  linkding:
+    image: sissbruecker/linkding:1.44.2
+    restart: unless-stopped
+    environment:
+      LD_HOST_DATA_DIR: ${LD_HOST_DATA_DIR}
+      LD_SUPERUSER_NAME: ${LD_SUPERUSER_NAME}
+      LD_SUPERUSER_PASSWORD: ${LD_SUPERUSER_PASSWORD}
+      LD_DISABLE_BACKGROUND_TASKS: ${LD_DISABLE_BACKGROUND_TASKS}
+      LD_DISABLE_URL_VALIDATION: ${LD_DISABLE_URL_VALIDATION}
+    volumes:
+    - ${LD_HOST_DATA_DIR}:/etc/linkding/data

@@ -1,0 +1,14 @@
+name: Freqtrade
+description: Free, open source crypto trading bot
+category: utilities
+icon: logo.jpg
+version: stable
+arch:
+- arm64
+- amd64
+source: https://github.com/freqtrade/freqtrade
+website: https://www.freqtrade.io
+expose:
+  service: freqtrade
+  port: 8080
+  hostname: freqtrade

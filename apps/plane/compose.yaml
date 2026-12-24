@@ -1,0 +1,334 @@
+services:
+  web:
+    image: sentanu/plane-frontend:v1.4.2-x-2
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_started
+      worker:
+        condition: service_started
+  space:
+    image: sentanu/plane-space:v1.4.2-x-2
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_started
+      web:
+        condition: service_started
+      worker:
+        condition: service_started
+  admin:
+    image: sentanu/plane-admin:v1.4.2-x-2
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_started
+      web:
+        condition: service_started
+  live:
+    image: sentanu/plane-live:v1.4.2-x-2
+    restart: unless-stopped
+    environment:
+      API_BASE_URL: http://api:8000
+      LIVE_SERVER_SECRET_KEY: ${LIVE_SERVER_SECRET_KEY}
+      REDIS_HOST: plane-redis
+      REDIS_PORT: '6379'
+      REDIS_URL: redis://plane-redis:6379/
+    depends_on:
+      api:
+        condition: service_started
+      plane-redis:
+        condition: service_healthy
+      web:
+        condition: service_started
+  api:
+    image: sentanu/plane-backend:v1.4.2-x-2
+    restart: unless-stopped
+    command:
+    - ./bin/docker-entrypoint-api.sh
+    environment:
+      WEB_URL: ${APP_PROTOCOL}://${PLANE_DOMAIN}
+      DEBUG: '0'
+      CORS_ALLOWED_ORIGINS: ${APP_PROTOCOL}://${PLANE_DOMAIN}
+      GUNICORN_WORKERS: '1'
+      USE_MINIO: '1'
+      DATABASE_URL: postgresql://plane:${POSTGRES_PASSWORD}@plane-db:5432/plane
+      SECRET_KEY: ${SECRET_KEY}
+      AMQP_URL: amqp://plane:${RABBITMQ_PASSWORD}@plane-mq:5672/plane
+      API_KEY_RATE_LIMIT: 60/minute
+      MINIO_ENDPOINT_SSL: '0'
+      LIVE_SERVER_SECRET_KEY: ${LIVE_SERVER_SECRET_KEY}
+      TRUSTED_PROXIES: 0.0.0.0/0
+      PGHOST: plane-db
+      PGDATABASE: plane
+      POSTGRES_USER: plane
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: plane
+      POSTGRES_PORT: '5432'
+      PGDATA: /var/lib/postgresql/data
+      REDIS_HOST: plane-redis
+      REDIS_PORT: '6379'
+      REDIS_URL: redis://plane-redis:6379/
+      MINIO_ROOT_USER: access-key
+      MINIO_ROOT_PASSWORD: ${AWS_SECRET_ACCESS_KEY}
+      AWS_ACCESS_KEY_ID: access-key
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_S3_ENDPOINT_URL: http://plane-minio:9000
+      AWS_S3_BUCKET_NAME: uploads
+      APP_DOMAIN: ${PLANE_DOMAIN}
+      FILE_SIZE_LIMIT: '5242880'
+      LISTEN_HTTP_PORT: '80'
+      LISTEN_HTTPS_PORT: '443'
+      BUCKET_NAME: uploads
+      SITE_ADDRESS: :80
+    volumes:
+    - ${DATA_FOLDER_HOST}/AppData/plane/logs-api:/code/plane/logs
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+      plane-db:
+        condition: service_healthy
+      plane-mq:
+        condition: service_healthy
+      plane-redis:
+        condition: service_healthy
+  worker:
+    image: sentanu/plane-backend:v1.4.2-x-2
+    restart: unless-stopped
+    command:
+    - ./bin/docker-entrypoint-worker.sh
+    environment:
+      WEB_URL: ${APP_PROTOCOL}://${PLANE_DOMAIN}
+      DEBUG: '0'
+      CORS_ALLOWED_ORIGINS: ${APP_PROTOCOL}://${PLANE_DOMAIN}
+      GUNICORN_WORKERS: '1'
+      USE_MINIO: '1'
+      DATABASE_URL: postgresql://plane:${POSTGRES_PASSWORD}@plane-db:5432/plane
+      SECRET_KEY: ${SECRET_KEY}
+      AMQP_URL: amqp://plane:${RABBITMQ_PASSWORD}@plane-mq:5672/plane
+      API_KEY_RATE_LIMIT: 60/minute
+      MINIO_ENDPOINT_SSL: '0'
+      LIVE_SERVER_SECRET_KEY: ${LIVE_SERVER_SECRET_KEY}
+      TRUSTED_PROXIES: 0.0.0.0/0
+      PGHOST: plane-db
+      PGDATABASE: plane
+      POSTGRES_USER: plane
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: plane
+      POSTGRES_PORT: '5432'
+      PGDATA: /var/lib/postgresql/data
+      REDIS_HOST: plane-redis
+      REDIS_PORT: '6379'
+      REDIS_URL: redis://plane-redis:6379/
+      MINIO_ROOT_USER: access-key
+      MINIO_ROOT_PASSWORD: ${AWS_SECRET_ACCESS_KEY}
+      AWS_ACCESS_KEY_ID: access-key
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_S3_ENDPOINT_URL: http://plane-minio:9000
+      AWS_S3_BUCKET_NAME: uploads
+      APP_DOMAIN: ${PLANE_DOMAIN}
+      FILE_SIZE_LIMIT: '5242880'
+      LISTEN_HTTP_PORT: '80'
+      LISTEN_HTTPS_PORT: '443'
+      BUCKET_NAME: uploads
+      SITE_ADDRESS: :80
+    volumes:
+    - ${DATA_FOLDER_HOST}/AppData/plane/logs-worker:/code/plane/logs
+    depends_on:
+      api:
+        condition: service_started
+      migrator:
+        condition: service_completed_successfully
+      plane-db:
+        condition: service_healthy
+      plane-mq:
+        condition: service_healthy
+      plane-redis:
+        condition: service_healthy
+  beat-worker:
+    image: sentanu/plane-backend:v1.4.2-x-2
+    restart: unless-stopped
+    command:
+    - ./bin/docker-entrypoint-beat.sh
+    environment:
+      WEB_URL: ${APP_PROTOCOL}://${PLANE_DOMAIN}
+      DEBUG: '0'
+      CORS_ALLOWED_ORIGINS: ${APP_PROTOCOL}://${PLANE_DOMAIN}
+      GUNICORN_WORKERS: '1'
+      USE_MINIO: '1'
+      DATABASE_URL: postgresql://plane:${POSTGRES_PASSWORD}@plane-db:5432/plane
+      SECRET_KEY: ${SECRET_KEY}
+      AMQP_URL: amqp://plane:${RABBITMQ_PASSWORD}@plane-mq:5672/plane
+      API_KEY_RATE_LIMIT: 60/minute
+      MINIO_ENDPOINT_SSL: '0'
+      LIVE_SERVER_SECRET_KEY: ${LIVE_SERVER_SECRET_KEY}
+      TRUSTED_PROXIES: 0.0.0.0/0
+      PGHOST: plane-db
+      PGDATABASE: plane
+      POSTGRES_USER: plane
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: plane
+      POSTGRES_PORT: '5432'
+      PGDATA: /var/lib/postgresql/data
+      REDIS_HOST: plane-redis
+      REDIS_PORT: '6379'
+      REDIS_URL: redis://plane-redis:6379/
+      MINIO_ROOT_USER: access-key
+      MINIO_ROOT_PASSWORD: ${AWS_SECRET_ACCESS_KEY}
+      AWS_ACCESS_KEY_ID: access-key
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_S3_ENDPOINT_URL: http://plane-minio:9000
+      AWS_S3_BUCKET_NAME: uploads
+      APP_DOMAIN: ${PLANE_DOMAIN}
+      FILE_SIZE_LIMIT: '5242880'
+      LISTEN_HTTP_PORT: '80'
+      LISTEN_HTTPS_PORT: '443'
+      BUCKET_NAME: uploads
+      SITE_ADDRESS: :80
+    volumes:
+    - ${DATA_FOLDER_HOST}/AppData/plane/logs-beat-worker:/code/plane/logs
+    depends_on:
+      api:
+        condition: service_started
+      migrator:
+        condition: service_completed_successfully
+      plane-db:
+        condition: service_healthy
+      plane-mq:
+        condition: service_healthy
+      plane-redis:
+        condition: service_healthy
+  migrator:
+    image: sentanu/plane-backend:v1.4.2-x-2
+    restart: "no"
+    command:
+    - ./bin/docker-entrypoint-migrator.sh
+    environment:
+      WEB_URL: ${APP_PROTOCOL}://${PLANE_DOMAIN}
+      DEBUG: '0'
+      CORS_ALLOWED_ORIGINS: ${APP_PROTOCOL}://${PLANE_DOMAIN}
+      GUNICORN_WORKERS: '1'
+      USE_MINIO: '1'
+      DATABASE_URL: postgresql://plane:${POSTGRES_PASSWORD}@plane-db:5432/plane
+      SECRET_KEY: ${SECRET_KEY}
+      AMQP_URL: amqp://plane:${RABBITMQ_PASSWORD}@plane-mq:5672/plane
+      API_KEY_RATE_LIMIT: 60/minute
+      MINIO_ENDPOINT_SSL: '0'
+      LIVE_SERVER_SECRET_KEY: ${LIVE_SERVER_SECRET_KEY}
+      TRUSTED_PROXIES: 0.0.0.0/0
+      PGHOST: plane-db
+      PGDATABASE: plane
+      POSTGRES_USER: plane
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: plane
+      POSTGRES_PORT: '5432'
+      PGDATA: /var/lib/postgresql/data
+      REDIS_HOST: plane-redis
+      REDIS_PORT: '6379'
+      REDIS_URL: redis://plane-redis:6379/
+      MINIO_ROOT_USER: access-key
+      MINIO_ROOT_PASSWORD: ${AWS_SECRET_ACCESS_KEY}
+      AWS_ACCESS_KEY_ID: access-key
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_S3_ENDPOINT_URL: http://plane-minio:9000
+      AWS_S3_BUCKET_NAME: uploads
+      APP_DOMAIN: ${PLANE_DOMAIN}
+      FILE_SIZE_LIMIT: '5242880'
+      LISTEN_HTTP_PORT: '80'
+      LISTEN_HTTPS_PORT: '443'
+      BUCKET_NAME: uploads
+      SITE_ADDRESS: :80
+    volumes:
+    - ${DATA_FOLDER_HOST}/AppData/plane/logs-migrator:/code/plane/logs
+    depends_on:
+      plane-db:
+        condition: service_healthy
+      plane-redis:
+        condition: service_healthy
+  plane-db:
+    image: postgres:15.7-alpine
+    restart: unless-stopped
+    command:
+    - postgres
+    - -c
+    - max_connections=1000
+    environment:
+      PGHOST: plane-db
+      PGDATABASE: plane
+      POSTGRES_USER: plane
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: plane
+      POSTGRES_PORT: '5432'
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+    - ${DATA_FOLDER_HOST}/AppData/plane/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -U plane -d plane -h 127.0.0.1
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  plane-redis:
+    image: valkey/valkey:7.2.11-alpine
+    restart: unless-stopped
+    volumes:
+    - ${DATA_FOLDER_HOST}/AppData/plane/redis:/data
+    healthcheck:
+      test: redis-cli ping
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  plane-mq:
+    image: rabbitmq:3.13.6-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_HOST: plane-mq
+      RABBITMQ_PORT: '5672'
+      RABBITMQ_DEFAULT_USER: plane
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+      RABBITMQ_DEFAULT_VHOST: plane
+      RABBITMQ_VHOST: plane
+    volumes:
+    - ${DATA_FOLDER_HOST}/AppData/plane/rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  plane-minio:
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    restart: unless-stopped
+    command:
+    - server
+    - /export
+    - --console-address
+    - :9090
+    environment:
+      MINIO_ROOT_USER: access-key
+      MINIO_ROOT_PASSWORD: ${AWS_SECRET_ACCESS_KEY}
+    volumes:
+    - ${DATA_FOLDER_HOST}/AppData/plane/uploads:/export
+    - ${DATA_FOLDER_HOST}/AppData/plane/minio-data:/data
+  proxy:
+    image: sentanu/plane-proxy:v1.4.2-x-2
+    restart: unless-stopped
+    environment:
+      APP_DOMAIN: ${PLANE_DOMAIN}
+      FILE_SIZE_LIMIT: '5242880'
+      LISTEN_HTTP_PORT: '80'
+      LISTEN_HTTPS_PORT: '443'
+      BUCKET_NAME: uploads
+      SITE_ADDRESS: :80
+    volumes:
+    - ${DATA_FOLDER_HOST}/AppData/plane/proxy-config:/config
+    - ${DATA_FOLDER_HOST}/AppData/plane/proxy-data:/data
+    depends_on:
+      admin:
+        condition: service_started
+      api:
+        condition: service_started
+      live:
+        condition: service_started
+      space:
+        condition: service_started
+      web:
+        condition: service_started

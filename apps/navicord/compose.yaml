@@ -1,0 +1,13 @@
+services:
+  navicord:
+    image: logixism/navicord:latest
+    restart: unless-stopped
+    environment:
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID}
+      DISCORD_TOKEN: ${DISCORD_TOKEN}
+      LASTFM_API_KEY: ${LASTFM_API_KEY}
+      NAVIDROME_SERVER: ${NAVIDROME_SERVER}
+      NAVIDROME_USERNAME: ${NAVIDROME_USERNAME}
+      NAVIDROME_PASSWORD: ${NAVIDROME_PASSWORD}
+      ACTIVITY_NAME: ${ACTIVITY_NAME}
+      POLLING_TIME: ${POLLING_TIME}

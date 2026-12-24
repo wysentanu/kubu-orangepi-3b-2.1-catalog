@@ -1,0 +1,42 @@
+name: Linkding
+description: A self-hosted bookmark manager designed to be minimal, fast, and easy to set up.
+category: utilities
+icon: logo.jpg
+version: v1.44.2
+arch:
+- arm64
+- amd64
+source: https://github.com/sissbruecker/linkding
+website: https://linkding.link
+expose:
+  service: linkding
+  port: 9090
+  hostname: linkding
+env:
+  LD_DISABLE_BACKGROUND_TASKS:
+    label: Disable Background Tasks
+    hint: Option to disable background tasks
+    default: 'False'
+    required: false
+    type: boolean
+  LD_DISABLE_URL_VALIDATION:
+    label: Disable URL Validation
+    hint: Option to disable URL validation for bookmarks completely
+    default: 'False'
+    required: false
+    type: boolean
+  LD_HOST_DATA_DIR:
+    label: Host Data DIR
+    hint: Host data DIR
+    default: ${APP_DATA_DIR}/data
+    required: true
+  LD_SUPERUSER_NAME:
+    label: Superuser Name
+    hint: Username of the initial superuser to create
+    default: admin
+    required: true
+  LD_SUPERUSER_PASSWORD:
+    label: Superuser Password
+    hint: Password for the initial superuser
+    default: admin
+    required: true

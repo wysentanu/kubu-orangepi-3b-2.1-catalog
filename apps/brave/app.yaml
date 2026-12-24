@@ -1,0 +1,19 @@
+name: Brave
+description: Secure streamed Brave browser
+category: utilities
+icon: logo.jpg
+version: 1.18.0-rolling-weekly
+arch:
+- arm64
+- amd64
+source: '#'
+website: https://hub.docker.com/r/kasmweb/brave
+expose:
+  service: brave
+  port: 6901
+  hostname: brave
+env:
+  VNC_PW:
+    label: Password
+    required: true
+    type: password

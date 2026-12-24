@@ -1,0 +1,38 @@
+name: Tailscale
+description: The easiest, most secure way to use WireGuard and 2FA.
+category: network
+icon: logo.jpg
+version: v1.92.4
+arch:
+- arm64
+- amd64
+source: https://github.com/tailscale/tailscale
+website: https://tailscale.com/
+env:
+  TAILSCALE_ACCEPT_DNS:
+    label: TS_ACCEPT_DNS > Accept DNS configuration from the admin console. Not accepted by default.
+    required: false
+    type: boolean
+  TAILSCALE_AUTHKEY:
+    label: TS_AUTHKEY > An auth key used to authenticate the container. It is also possible to use an OAuth client secret. To mark a containerized node as ephemeral append ?ephemeral=true to the auth key or OAuth client secret.
+    required: false
+  TAILSCALE_AUTH_ONCE:
+    label: TS_AUTH_ONCE > Attempt to log in only if not already logged in. False by default, to forcibly log in every time the container starts.
+    required: false
+    type: boolean
+  TAILSCALE_EXTRA_ARGS:
+    label: TS_EXTRA_ARGS > Any other flags to pass in to the Tailscale CLI.
+    required: false
+  TAILSCALE_HOSTNAME:
+    label: TS_HOSTNAME > Use the specified hostname for the node.
+    required: false
+  TAILSCALE_ROUTES:
+    label: TS_ROUTES > Advertise subnet routes. To accept advertised routes, use TS_EXTRA_ARGS to pass in --accept-routes.
+    required: false
+  TAILSCALE_SERVE_CONFIG:
+    label: TS_SERVE_CONFIG > Accepts a JSON file to programatically configure Serve and Funnel functionality. Located in app-data/tailscale/data/config/*
+    required: false
+  TAILSCALE_USERSPACE:
+    label: TS_USERSPACE > Enable userspace networking, instead of kernel networking. Enabled by default.
+    required: false
+    type: boolean

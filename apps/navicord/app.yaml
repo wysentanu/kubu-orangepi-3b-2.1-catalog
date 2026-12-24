@@ -1,0 +1,45 @@
+name: Navicord
+description: Headless Discord Rich Presence client for Navidrome.
+category: music
+icon: logo.jpg
+version: latest
+arch:
+- arm64
+- amd64
+source: https://github.com/logixism/navicord
+website: https://github.com/logixism/navicord
+env:
+  ACTIVITY_NAME:
+    label: Activity Name
+    hint: Overrides the activity label (ARTIST, ALBUM, TRACK, or custom)
+    required: false
+  DISCORD_CLIENT_ID:
+    label: Discord Client ID
+    hint: Discord application client ID
+    required: true
+  DISCORD_TOKEN:
+    label: Discord Token
+    hint: Discord account token
+    required: true
+    type: password
+  LASTFM_API_KEY:
+    label: Last.fm API Key
+    hint: Used to fetch album art
+    required: true
+    type: password
+  NAVIDROME_PASSWORD:
+    label: Navidrome Password
+    required: true
+    type: password
+  NAVIDROME_SERVER:
+    label: Navidrome Server
+    hint: Navidrome base URL
+    required: true
+  NAVIDROME_USERNAME:
+    label: Navidrome Username
+    required: true
+  POLLING_TIME:
+    label: Polling Time (seconds)
+    hint: How often to poll Navidrome (seconds)
+    required: false
+    type: number

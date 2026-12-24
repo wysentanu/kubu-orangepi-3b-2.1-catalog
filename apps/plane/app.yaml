@@ -1,0 +1,44 @@
+name: Plane Community Edition
+description: Open-source project management for teams.
+category: utilities
+icon: logo.jpg
+version: v1.4.2-x-2
+arch:
+- arm64
+- amd64
+source: https://github.com/makeplane/plane
+website: https://plane.so
+expose:
+  service: proxy
+  port: 80
+  hostname: plane
+env:
+  APP_PROTOCOL:
+    label: App Protocol
+    hint: External URL scheme (http or https)
+    default: https
+    required: false
+  AWS_SECRET_ACCESS_KEY:
+    label: Object Storage Secret
+    secret: 32
+    required: false
+  LIVE_SERVER_SECRET_KEY:
+    label: Live Server Secret Key
+    secret: 32
+    required: false
+  PLANE_DOMAIN:
+    label: Plane Domain
+    default: board.cdb.my.id
+    required: true
+  POSTGRES_PASSWORD:
+    label: PostgreSQL Password
+    secret: 32
+    required: false
+  RABBITMQ_PASSWORD:
+    label: RabbitMQ Password
+    secret: 32
+    required: false
+  SECRET_KEY:
+    label: Plane Secret Key
+    secret: 50
+    required: false

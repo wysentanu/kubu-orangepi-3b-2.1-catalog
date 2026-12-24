@@ -1,0 +1,62 @@
+name: Immich
+description: Photo and video backup solution directly from your mobile phone.
+category: data
+icon: logo.jpg
+version: v3.2.2
+arch:
+- arm64
+- amd64
+source: https://github.com/immich-app/immich
+website: https://www.immich.app/
+expose:
+  service: immich
+  port: 2283
+  hostname: immich
+env:
+  ADMIN_LIBRARY_LOCATION:
+    label: ADMIN_LIBRARY_LOCATION
+    hint: Immich admin library location (primary account)
+    default: ${DATA_FOLDER_HOST}/Gallery
+    required: false
+  BACKUP_LOCATION:
+    label: BACKUP_LOCATION
+    hint: Immich backup files location
+    default: ${HOME_FOLDER_HOST}/backups
+    required: false
+  DATA_LOCATION:
+    label: DATA_LOCATION
+    hint: Immich main data location
+    default: ${DATA_FOLDER_HOST}/AppData/immich
+    required: false
+  DB_PASSWORD:
+    label: DB_PASSWORD
+    secret: 32
+    required: false
+  ENCODED_VIDEO_LOCATION:
+    label: ENCODED_VIDEO_LOCATION
+    hint: Immich encoded video location
+    default: ${DATA_FOLDER_HOST}/Gallery/immich-encoded-video
+    required: false
+  IMMICH_ML_CACHE_LOCATION:
+    label: IMMICH_ML_CACHE_LOCATION
+    hint: Immich Machine Learning Cache location
+    default: ${APP_DATA_DIR}/data/immich-ml-cache
+    required: false
+  IMMICH_TYPESENSE_API_KEY:
+    label: IMMICH_TYPESENSE_API_KEY
+    secret: 32
+    required: false
+  JWT_SECRET:
+    label: JWT_SECRET
+    secret: 32
+    required: false
+  LIBRARY_LOCATION:
+    label: LIBRARY_LOCATION
+    hint: Immich base library location
+    default: ${DATA_FOLDER_HOST}/Gallery/ImmichLibrary
+    required: false
+  TZ:
+    label: TZ
+    hint: Timezone for application, see "Tz Database" format.
+    default: Asia/Makassar
+    required: true
