@@ -4,8 +4,8 @@ category: utilities
 icon: logo.jpg
 version: v1.44.2
 arch:
-- arm64
-- amd64
+  - arm64
+  - amd64
 source: https://github.com/sissbruecker/linkding
 website: https://linkding.link
 expose:

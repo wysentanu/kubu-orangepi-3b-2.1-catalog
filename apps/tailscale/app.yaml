@@ -4,8 +4,8 @@ category: network
 icon: logo.jpg
 version: v1.92.4
 arch:
-- arm64
-- amd64
+  - arm64
+  - amd64
 source: https://github.com/tailscale/tailscale
 website: https://tailscale.com/
 env:

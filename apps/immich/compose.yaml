@@ -3,13 +3,13 @@ services:
     image: ghcr.io/immich-app/immich-server:v3.2.2
     restart: unless-stopped
     devices:
-    - /dev/rga:/dev/rga
-    - /dev/dri:/dev/dri
-    - /dev/dma_heap:/dev/dma_heap
-    - /dev/mpp_service:/dev/mpp_service
+      - /dev/rga:/dev/rga
+      - /dev/dri:/dev/dri
+      - /dev/dma_heap:/dev/dma_heap
+      - /dev/mpp_service:/dev/mpp_service
     security_opt:
-    - systempaths=unconfined
-    - apparmor=unconfined
+      - systempaths=unconfined
+      - apparmor=unconfined
     environment:
       NODE_ENV: production
       DB_HOSTNAME: immich-db
@@ -26,27 +26,27 @@ services:
       ENCODED_VIDEO_LOCATION: ${ENCODED_VIDEO_LOCATION}
       BACKUP_LOCATION: ${BACKUP_LOCATION}
     volumes:
-    - ${DATA_LOCATION}:/data
-    - ${LIBRARY_LOCATION}:/data/library
-    - ${ADMIN_LIBRARY_LOCATION}:/data/library/admin
-    - ${ENCODED_VIDEO_LOCATION}:/data/encoded-video
-    - ${BACKUP_LOCATION}:/data/backups
-    - /etc/OpenCL:/etc/OpenCL:ro
-    - /usr/lib/aarch64-linux-gnu/libmali.so.1:/usr/lib/aarch64-linux-gnu/libmali.so.1:ro
-    - /etc/localtime:/etc/localtime:ro
+      - ${DATA_LOCATION}:/data
+      - ${LIBRARY_LOCATION}:/data/library
+      - ${ADMIN_LIBRARY_LOCATION}:/data/library/admin
+      - ${ENCODED_VIDEO_LOCATION}:/data/encoded-video
+      - ${BACKUP_LOCATION}:/data/backups
+      - /etc/OpenCL:/etc/OpenCL:ro
+      - /usr/lib/aarch64-linux-gnu/libmali.so.1:/usr/lib/aarch64-linux-gnu/libmali.so.1:ro
+      - /etc/localtime:/etc/localtime:ro
     depends_on:
-    - immich-redis
-    - immich-db
+      - immich-redis
+      - immich-db
     group_add:
-    - video
+      - video
   immich-machine-learning:
     image: ghcr.io/immich-app/immich-machine-learning:v3.2.2-rknn
     restart: unless-stopped
     devices:
-    - /dev/dri:/dev/dri
+      - /dev/dri:/dev/dri
     security_opt:
-    - systempaths=unconfined
-    - apparmor=unconfined
+      - systempaths=unconfined
+      - apparmor=unconfined
     environment:
       MACHINE_LEARNING_RKNN_THREADS: '2'
       NODE_ENV: production
@@ -62,18 +62,18 @@ services:
       BACKUP_LOCATION: ${BACKUP_LOCATION}
       IMMICH_ML_CACHE_LOCATION: ${IMMICH_ML_CACHE_LOCATION}
     volumes:
-    - ${DATA_LOCATION}:/data
-    - ${LIBRARY_LOCATION}:/data/library
-    - ${ADMIN_LIBRARY_LOCATION}:/data/library/admin
-    - ${ENCODED_VIDEO_LOCATION}:/data/encoded-video
-    - ${IMMICH_ML_CACHE_LOCATION}:/cache
+      - ${DATA_LOCATION}:/data
+      - ${LIBRARY_LOCATION}:/data/library
+      - ${ADMIN_LIBRARY_LOCATION}:/data/library/admin
+      - ${ENCODED_VIDEO_LOCATION}:/data/encoded-video
+      - ${IMMICH_ML_CACHE_LOCATION}:/cache
     depends_on:
-    - immich-db
+      - immich-db
   immich-redis:
     image: docker.io/valkey/valkey:9
     restart: unless-stopped
     volumes:
-    - ${APP_DATA_DIR}/data/redis:/data
+      - ${APP_DATA_DIR}/data/redis:/data
     healthcheck:
       test: redis-cli ping || exit 1
   immich-db:
@@ -85,4 +85,4 @@ services:
       POSTGRES_DB: immich
       PG_DATA: /var/lib/postgresql/data
     volumes:
-    - ${APP_DATA_DIR}/data/db:/var/lib/postgresql/data
+      - ${APP_DATA_DIR}/data/db:/var/lib/postgresql/data

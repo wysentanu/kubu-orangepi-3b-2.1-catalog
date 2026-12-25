@@ -4,8 +4,8 @@ category: music
 icon: logo.jpg
 version: latest
 arch:
-- arm64
-- amd64
+  - arm64
+  - amd64
 source: https://github.com/logixism/navicord
 website: https://github.com/logixism/navicord
 env:

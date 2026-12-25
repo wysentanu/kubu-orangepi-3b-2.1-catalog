@@ -9,4 +9,4 @@ services:
       LD_DISABLE_BACKGROUND_TASKS: ${LD_DISABLE_BACKGROUND_TASKS}
       LD_DISABLE_URL_VALIDATION: ${LD_DISABLE_URL_VALIDATION}
     volumes:
-    - ${LD_HOST_DATA_DIR}:/etc/linkding/data
+      - ${LD_HOST_DATA_DIR}:/etc/linkding/data

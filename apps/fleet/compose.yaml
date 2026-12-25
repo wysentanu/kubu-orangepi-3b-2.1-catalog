@@ -3,9 +3,9 @@ services:
     image: fleetdm/fleet:v4.86.1
     restart: unless-stopped
     command:
-    - sh
-    - -c
-    - /usr/bin/fleet prepare db --no-prompt && /usr/bin/fleet serve
+      - sh
+      - -c
+      - /usr/bin/fleet prepare db --no-prompt && /usr/bin/fleet serve
     environment:
       FLEET_REDIS_ADDRESS: fleet-redis:6379
       FLEET_MYSQL_ADDRESS: fleet-mysql:3306
@@ -32,9 +32,9 @@ services:
       FLEET_S3_SOFTWARE_INSTALLERS_ENDPOINT_URL: ${FLEET_S3_SOFTWARE_INSTALLERS_ENDPOINT_URL}
       FLEET_S3_SOFTWARE_INSTALLERS_REGION: ${FLEET_S3_SOFTWARE_INSTALLERS_REGION}
     volumes:
-    - ${APP_DATA_DIR}/data/fleet:/fleet
-    - ${APP_DATA_DIR}/data/logs:/logs
-    - ${APP_DATA_DIR}/data/vulndb:/vulndb
+      - ${APP_DATA_DIR}/data/fleet:/fleet
+      - ${APP_DATA_DIR}/data/logs:/logs
+      - ${APP_DATA_DIR}/data/vulndb:/vulndb
     depends_on:
       fleet-init:
         condition: service_completed_successfully
@@ -51,14 +51,14 @@ services:
     image: mysql:8
     restart: unless-stopped
     cap_add:
-    - SYS_NICE
+      - SYS_NICE
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: fleet
       MYSQL_USER: fleet
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
-    - ${APP_DATA_DIR}/data/mysql:/var/lib/mysql
+      - ${APP_DATA_DIR}/data/mysql:/var/lib/mysql
     healthcheck:
       test: mysqladmin ping -h 127.0.0.1 -u$${MYSQL_USER} -p$${MYSQL_PASSWORD} --silent || exit 1
       interval: 10s
@@ -68,11 +68,11 @@ services:
     image: redis:6
     restart: unless-stopped
     command:
-    - redis-server
-    - --appendonly
-    - yes
+      - redis-server
+      - --appendonly
+      - yes
     volumes:
-    - ${APP_DATA_DIR}/data/redis:/data
+      - ${APP_DATA_DIR}/data/redis:/data
     healthcheck:
       test: redis-cli ping
       interval: 10s
@@ -82,10 +82,10 @@ services:
     image: alpine:latest
     restart: unless-stopped
     command:
-    - sh
-    - -c
-    - chown -R 100:101 /logs /data /vulndb
+      - sh
+      - -c
+      - chown -R 100:101 /logs /data /vulndb
     volumes:
-    - ${APP_DATA_DIR}/data/logs:/logs
-    - ${APP_DATA_DIR}/data/fleet:/data
-    - ${APP_DATA_DIR}/data/vulndb:/vulndb
+      - ${APP_DATA_DIR}/data/logs:/logs
+      - ${APP_DATA_DIR}/data/fleet:/data
+      - ${APP_DATA_DIR}/data/vulndb:/vulndb

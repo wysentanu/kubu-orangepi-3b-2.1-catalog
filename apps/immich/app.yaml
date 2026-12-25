@@ -4,8 +4,8 @@ category: data
 icon: logo.jpg
 version: v3.2.2
 arch:
-- arm64
-- amd64
+  - arm64
+  - amd64
 source: https://github.com/immich-app/immich
 website: https://www.immich.app/
 expose:

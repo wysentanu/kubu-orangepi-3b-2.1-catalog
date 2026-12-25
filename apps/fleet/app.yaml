@@ -4,7 +4,7 @@ category: security
 icon: logo.jpg
 version: v4.86.1
 arch:
-- amd64
+  - amd64
 source: https://github.com/fleetdm/fleet
 website: https://fleetdm.com
 expose:

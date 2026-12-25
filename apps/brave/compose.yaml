@@ -7,4 +7,4 @@ services:
       VNC_PW: ${VNC_PW}
       LAUNCH_URL: https://runtipi.io
     volumes:
-    - ${APP_DATA_DIR}/Downloads:/home/kasm-user/Downloads
+      - ${APP_DATA_DIR}/Downloads:/home/kasm-user/Downloads
