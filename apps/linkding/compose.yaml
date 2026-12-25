@@ -1,6 +1,6 @@
 services:
   linkding:
-    image: sissbruecker/linkding:1.44.2
+    image: sissbruecker/linkding:1.47.0
     restart: unless-stopped
     environment:
       LD_HOST_DATA_DIR: ${LD_HOST_DATA_DIR}

@@ -5,7 +5,6 @@ Personal ARM64 / RK3566 application catalog for **Orange Pi 3B v2.1** running [K
 ## Included Apps
 
 - **Brave** (`brave`)
-- **Fleet** (`fleet`)
 - **Freqtrade** (`freqtrade`)
 - **Immich** (`immich` — RK3566 RKNN NPU + `/dev/rga`, `/dev/dri`, `/dev/mpp_service`, `/dev/dma_heap`)
 - **Linkding** (`linkding`)

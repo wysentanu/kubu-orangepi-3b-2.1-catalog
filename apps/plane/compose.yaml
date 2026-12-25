@@ -1,6 +1,6 @@
 services:
   web:
-    image: sentanu/plane-frontend:v1.4.2-x-2
+    image: sentanu/plane-frontend:v1.5.2-x
     restart: unless-stopped
     depends_on:
       api:
@@ -8,7 +8,7 @@ services:
       worker:
         condition: service_started
   space:
-    image: sentanu/plane-space:v1.4.2-x-2
+    image: sentanu/plane-space:v1.5.2-x
     restart: unless-stopped
     depends_on:
       api:
@@ -18,7 +18,7 @@ services:
       worker:
         condition: service_started
   admin:
-    image: sentanu/plane-admin:v1.4.2-x-2
+    image: sentanu/plane-admin:v1.5.2-x
     restart: unless-stopped
     depends_on:
       api:
@@ -26,8 +26,9 @@ services:
       web:
         condition: service_started
   live:
-    image: sentanu/plane-live:v1.4.2-x-2
+    image: sentanu/plane-live:v1.5.2-x
     restart: unless-stopped
+    stop_grace_period: 30s
     environment:
       API_BASE_URL: http://api:8000
       LIVE_SERVER_SECRET_KEY: ${LIVE_SERVER_SECRET_KEY}
@@ -42,7 +43,7 @@ services:
       web:
         condition: service_started
   api:
-    image: sentanu/plane-backend:v1.4.2-x-2
+    image: sentanu/plane-backend:v1.5.2-x
     restart: unless-stopped
     command:
       - ./bin/docker-entrypoint-api.sh
@@ -93,7 +94,7 @@ services:
       plane-redis:
         condition: service_healthy
   worker:
-    image: sentanu/plane-backend:v1.4.2-x-2
+    image: sentanu/plane-backend:v1.5.2-x
     restart: unless-stopped
     command:
       - ./bin/docker-entrypoint-worker.sh
@@ -146,7 +147,7 @@ services:
       plane-redis:
         condition: service_healthy
   beat-worker:
-    image: sentanu/plane-backend:v1.4.2-x-2
+    image: sentanu/plane-backend:v1.5.2-x
     restart: unless-stopped
     command:
       - ./bin/docker-entrypoint-beat.sh
@@ -199,7 +200,7 @@ services:
       plane-redis:
         condition: service_healthy
   migrator:
-    image: sentanu/plane-backend:v1.4.2-x-2
+    image: sentanu/plane-backend:v1.5.2-x
     restart: "no"
     command:
       - ./bin/docker-entrypoint-migrator.sh
@@ -309,7 +310,7 @@ services:
       - ${DATA_FOLDER_HOST}/AppData/plane/uploads:/export
       - ${DATA_FOLDER_HOST}/AppData/plane/minio-data:/data
   proxy:
-    image: sentanu/plane-proxy:v1.4.2-x-2
+    image: sentanu/plane-proxy:v1.5.2-x
     restart: unless-stopped
     environment:
       APP_DOMAIN: ${PLANE_DOMAIN}
@@ -318,6 +319,7 @@ services:
       LISTEN_HTTPS_PORT: '443'
       BUCKET_NAME: uploads
       SITE_ADDRESS: :80
+      TRUSTED_PROXIES: 0.0.0.0/0
     volumes:
       - ${DATA_FOLDER_HOST}/AppData/plane/proxy-config:/config
       - ${DATA_FOLDER_HOST}/AppData/plane/proxy-data:/data

@@ -2,7 +2,7 @@ name: Immich
 description: Photo and video backup solution directly from your mobile phone.
 category: data
 icon: logo.jpg
-version: v3.2.2
+version: v4.0.1
 arch:
   - arm64
   - amd64

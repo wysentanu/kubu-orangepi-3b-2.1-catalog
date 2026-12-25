@@ -2,7 +2,7 @@ name: Linkding
 description: A self-hosted bookmark manager designed to be minimal, fast, and easy to set up.
 category: utilities
 icon: logo.jpg
-version: v1.44.2
+version: v1.47.0
 arch:
   - arm64
   - amd64

@@ -2,7 +2,7 @@ name: Plane Community Edition
 description: Open-source project management for teams.
 category: utilities
 icon: logo.jpg
-version: v1.4.2-x-2
+version: v1.5.2-x
 arch:
   - arm64
   - amd64

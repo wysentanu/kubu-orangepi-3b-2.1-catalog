@@ -1,6 +1,6 @@
 services:
   brave:
-    image: kasmweb/brave:1.18.0-rolling-weekly
+    image: kasmweb/brave:1.19.0-rolling-weekly
     restart: unless-stopped
     shm_size: 512m
     environment:

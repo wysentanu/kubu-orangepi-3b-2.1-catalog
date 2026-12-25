@@ -2,7 +2,7 @@ name: Tailscale
 description: The easiest, most secure way to use WireGuard and 2FA.
 category: network
 icon: logo.jpg
-version: v1.92.4
+version: v1.106.6
 arch:
   - arm64
   - amd64
